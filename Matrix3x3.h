@@ -10,7 +10,6 @@ class Matrix3x3
 private:
     
     Vector3D fRows[3];
-
 public:
     
     Matrix3x3() noexcept;

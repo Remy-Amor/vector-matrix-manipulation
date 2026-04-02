@@ -10,4 +10,5 @@ add_executable(problemSet1 Main.cpp
         Vector2D.h
         Vector3D.cpp
         Vector3D.h
-        Vector3D_PS1.cpp)
+        Vector3D_PS1.cpp
+        Matrix3x3_PS1.cpp)
