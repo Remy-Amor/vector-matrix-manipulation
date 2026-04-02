@@ -2,6 +2,7 @@
 // Created by remyo on 02-Apr-26.
 //
 #include "Matrix3x3.h"
+#include <cassert>
 
 bool Matrix3x3::operator==( const Matrix3x3& aOther ) const noexcept {
     const Matrix3x3& M = *this;
@@ -40,4 +41,25 @@ float Matrix3x3::det() const noexcept {
         - M[0][1]*(M[1][0]*M[2][2] - M[1][2]*M[2][0])
         + M[0][2]*(M[1][0]*M[2][1] - M[1][1]*M[2][1])
         );
+}
+
+bool Matrix3x3::hasInverse() const noexcept {
+    if (det() == 0.0f) {
+        return false;
+    }
+    //else
+    return true;
+}
+
+Matrix3x3 Matrix3x3::inverse() const noexcept {
+    assert(hasInverse());
+    const Matrix3x3& M = *this;
+
+    return {
+        Matrix3x3(
+            Vector3D(M[1][1]*M[2][2] - M[1][2]*M[2][1], M[0][2]*M[2][1] - M[0][1]*M[2][2], M[0][1]*M[1][2] - M[0][2]*M[1][1]),
+            Vector3D(M[1][2]*M[2][0] - M[1][0]*M[2][2], M[0][0]*M[2][2] - M[0][2]*M[2][0], M[0][2]*M[1][0] - M[0][0]*M[1][2]),
+            Vector3D(M[1][0]*M[2][1] - M[1][1]*M[2][0], M[0][1]*M[2][0] - M[0][0]*M[2][1], M[0][0]*M[1][1] - M[0][1]*M[1][0])
+        )*(1.0f/det())
+        };
 }
