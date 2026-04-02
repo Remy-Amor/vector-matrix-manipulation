@@ -4,6 +4,7 @@
 #include "Matrix3x3.h"
 #include <cassert>
 
+
 bool Matrix3x3::operator==( const Matrix3x3& aOther ) const noexcept {
     const Matrix3x3& M = *this;
 
@@ -62,4 +63,8 @@ Matrix3x3 Matrix3x3::inverse() const noexcept {
             Vector3D(M[1][0]*M[2][1] - M[1][1]*M[2][0], M[0][1]*M[2][0] - M[0][0]*M[2][1], M[0][0]*M[1][1] - M[0][1]*M[1][0])
         )*(1.0f/det())
         };
+}
+
+std::ostream& operator<<( std::ostream& aOStream, const Matrix3x3& aMatrix ) {
+    return aOStream << "[" << aMatrix[0].toString() << aMatrix[1].toString() << aMatrix[2].toString() << "]";
 }
