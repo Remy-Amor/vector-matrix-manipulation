@@ -46,3 +46,4 @@ std::ostream& operator<<( std::ostream& aOStream, const Vector3D& aVector )
 {
     return aOStream << static_cast<Vector2D>(aVector);
 }
+
